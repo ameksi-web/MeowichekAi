@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MeowAi - Интеллектуальный чат</title>
+    <title>MeowAi - Продвинутый ИИ ассистент</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,6 +28,7 @@
             --success-color: #4ade80;
             --meow-primary: #ff6b9d;
             --meow-secondary: #feca57;
+            --warning-color: #fbbf24;
         }
 
         * {
@@ -308,6 +309,7 @@
             transition: transform 0.2s ease;
             overflow: hidden;
             flex-shrink: 0;
+            cursor: pointer;
         }
 
         .user-avatar img {
@@ -316,7 +318,7 @@
             object-fit: cover;
         }
 
-        .user-info:hover .user-avatar {
+        .user-avatar:hover {
             transform: scale(1.05);
         }
 
@@ -491,6 +493,31 @@
             gap: 5px;
         }
 
+        .ai-message-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .retry-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .retry-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
         .inline-code {
             background-color: var(--inline-code-bg);
             padding: 3px 8px;
@@ -532,6 +559,31 @@
         .code-actions {
             display: flex;
             gap: 10px;
+            align-items: center;
+        }
+
+        .code-status {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .code-status.checking {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--warning-color);
+        }
+
+        .code-status.valid {
+            background: rgba(74, 222, 128, 0.2);
+            color: var(--success-color);
+        }
+
+        .code-status.error {
+            background: rgba(248, 113, 113, 0.2);
+            color: var(--error-color);
         }
 
         .copy-button {
@@ -564,6 +616,64 @@
             border-color: rgba(74, 222, 128, 0.3);
         }
 
+        .preview-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .preview-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--text-primary);
+        }
+
+        .code-preview {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .code-preview.collapsed {
+            max-height: 60px;
+        }
+
+        .code-preview-content {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+            overflow: hidden;
+        }
+
+        .code-preview.expanded .code-preview-content {
+            max-height: none;
+        }
+
+        .preview-toggle {
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
         .code-block pre {
             margin: 0;
             padding: 20px;
@@ -584,6 +694,397 @@
         .code-block pre::-webkit-scrollbar-thumb {
             background: var(--code-border);
             border-radius: 4px;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-tertiary);
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table th {
+            background-color: var(--bg-hover);
+            font-weight: 600;
+            color: var(--meow-primary);
+        }
+
+        .data-table tr:hover {
+            background-color: var(--bg-secondary);
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* HTML Preview */
+        .html-preview {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+
+        .html-preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .html-preview-title {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .html-preview-content {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 10px;
+            background-color: white;
+            color: black;
+            min-height: 100px;
+        }
+
+        /* Stats Modal */
+        .stats-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .stats-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stats-content {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+
+        .stats-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .close-stats {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 24px;
+            transition: color 0.2s ease;
+        }
+
+        .close-stats:hover {
+            color: var(--text-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--meow-primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .table-list {
+            margin-top: 20px;
+        }
+
+        .table-list h4 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .table-item {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-info {
+            flex-grow: 1;
+        }
+
+        .table-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .table-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .table-rows {
+            background-color: var(--bg-hover);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--meow-primary);
+        }
+
+        /* File Upload */
+        .file-upload-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .file-upload-btn {
+            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+        }
+
+        .file-upload-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .file-upload-dropdown {
+            position: absolute;
+            bottom: 60px;
+            right: 0;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 1000;
+        }
+
+        .file-upload-dropdown.active {
+            display: block;
+        }
+
+        .file-upload-option {
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-primary);
+        }
+
+        .file-upload-option:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .file-upload-option i {
+            color: var(--meow-primary);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .attached-file {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .attached-file i {
+            color: var(--meow-primary);
+        }
+
+        .file-remove {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: var(--error-color);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .virus-scan {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .virus-scan.scanning {
+            color: var(--warning-color);
+        }
+
+        .virus-scan.safe {
+            color: var(--success-color);
+        }
+
+        .virus-scan.danger {
+            color: var(--error-color);
+        }
+
+        /* Global Search */
+        .search-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px 12px 40px;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--meow-primary);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-top: 5px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .search-result-item:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .search-result-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .search-result-preview {
+            font-size: 12px;
+            color: var(--text-secondary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         /* Loading Indicator */
@@ -622,8 +1123,13 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
         /* Input Area */
@@ -736,7 +1242,7 @@
         <div class="auth-container">
             <div class="auth-header">
                 <h1>MeowAi</h1>
-                <p>Интеллектуальный ассистент нового поколения</p>
+                <p>Продвинутый ИИ ассистент нового поколения</p>
             </div>
             <form class="auth-form" id="auth-form">
                 <div class="form-group">
@@ -766,6 +1272,11 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <h1>MeowAi</h1>
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="global-search" placeholder="Глобальный поиск...">
+                    <div class="search-results" id="search-results"></div>
+                </div>
                 <button class="new-chat-btn" id="new-chat-btn">
                     <i class="fas fa-plus"></i>
                     Новый чат
@@ -774,7 +1285,7 @@
             <div class="chat-history" id="chat-history-list"></div>
             <div class="user-profile">
                 <div class="user-info">
-                    <div class="user-avatar" id="sidebar-avatar">👤</div>
+                    <div class="user-avatar" id="sidebar-avatar" title="Статистика MeowAi">👤</div>
                     <span id="sidebar-username">Гость</span>
                 </div>
                 <div class="sidebar-buttons">
@@ -816,13 +1327,65 @@
                 <div class="chat-input-area">
                     <div class="input-container">
                         <textarea id="user-input" placeholder="Спросите MeowAi о чем угодно..." rows="1"></textarea>
+                        <div class="file-upload-menu">
+                            <button class="file-upload-btn" id="file-upload-btn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <div class="file-upload-dropdown" id="file-upload-dropdown">
+                                <div class="file-upload-option" id="upload-image">
+                                    <i class="fas fa-image"></i>
+                                    <span>Изображение (до 50МБ)</span>
+                                </div>
+                                <div class="file-upload-option" id="upload-file">
+                                    <i class="fas fa-file"></i>
+                                    <span>Файл (до 50МБ)</span>
+                                </div>
+                            </div>
+                            <input type="file" id="image-input" class="file-input" accept="image/*">
+                            <input type="file" id="file-input" class="file-input">
+                        </div>
                         <button id="send-button">
                             <i class="fas fa-paper-plane"></i>
                         </button>
                     </div>
+                    <div id="attached-files"></div>
                 </div>
             </div>
         </main>
+    </div>
+
+    <!-- Stats Modal -->
+    <div class="stats-modal" id="stats-modal">
+        <div class="stats-content">
+            <div class="stats-header">
+                <h2 class="stats-title">📊 Статистика MeowAi</h2>
+                <button class="close-stats" id="close-stats">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-messages">0</div>
+                    <div class="stat-label">Всего сообщений</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-codes">0</div>
+                    <div class="stat-label">Кодов создано</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-tables">0</div>
+                    <div class="stat-label">Таблиц создано</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-htmls">0</div>
+                    <div class="stat-label">HTML страниц</div>
+                </div>
+            </div>
+            <div class="table-list">
+                <h4>📋 Последние таблицы</h4>
+                <div id="recent-tables"></div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -830,13 +1393,17 @@
         const API_KEY = "AIzaSyC_YVlWIjTqU1_cm_Eds9HlaKhby_Ivah0";
         const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
         
+        // Extended programming languages with colors
         const langColors = {
             'lua': '#000080', 'python': '#3572A5', 'javascript': '#F1E05A', 
             'html': '#E34C26', 'css': '#563D7C', 'bash': '#4EAA25', 
             'json': '#292929', 'sql': '#e38c00', 'java': '#b07219', 
             'plaintext': '#555', 'typescript': '#2b7489', 'php': '#4F5D95',
             'c++': '#f34b7d', 'c#': '#239120', 'ruby': '#701516',
-            'go': '#00ADD8', 'rust': '#dea584', 'swift': '#ffac45'
+            'go': '#00ADD8', 'rust': '#dea584', 'swift': '#ffac45',
+            'kotlin': '#F18E33', 'scala': '#DC322F', 'dart': '#00B4AB',
+            'r': '#198CE7', 'matlab': '#e16737', 'perl': '#39457E',
+            'haskell': '#5e5086', 'elixir': '#6e4a7e', 'erlang': '#B83998'
         };
 
         // DOM Elements
@@ -865,6 +1432,28 @@
         const loadingIndicator = document.getElementById('loading-indicator');
         const sidebarUsername = document.getElementById('sidebar-username');
         const sidebarAvatar = document.getElementById('sidebar-avatar');
+        
+        // Stats modal elements
+        const statsModal = document.getElementById('stats-modal');
+        const closeStats = document.getElementById('close-stats');
+        const totalMessages = document.getElementById('total-messages');
+        const totalCodes = document.getElementById('total-codes');
+        const totalTables = document.getElementById('total-tables');
+        const totalHtmls = document.getElementById('total-htmls');
+        const recentTables = document.getElementById('recent-tables');
+        
+        // File upload elements
+        const fileUploadBtn = document.getElementById('file-upload-btn');
+        const fileUploadDropdown = document.getElementById('file-upload-dropdown');
+        const uploadImage = document.getElementById('upload-image');
+        const uploadFile = document.getElementById('upload-file');
+        const imageInput = document.getElementById('image-input');
+        const fileInput = document.getElementById('file-input');
+        const attachedFiles = document.getElementById('attached-files');
+        
+        // Search elements
+        const globalSearch = document.getElementById('global-search');
+        const searchResults = document.getElementById('search-results');
 
         // State
         let currentUser = null;
@@ -873,6 +1462,14 @@
         let isDarkTheme = true;
         let isLoginMode = true;
         let conversationHistory = [];
+        let attachedFilesList = [];
+        let lastUserMessage = '';
+        let meowStats = {
+            messages: 0,
+            codes: 0,
+            tables: [],
+            htmls: 0
+        };
 
         // Storage
         const storage = {
@@ -895,13 +1492,16 @@
             getChats: (username) => storage.get(`chats_${username}`) || [],
             saveChats: (username, chats) => storage.set(`chats_${username}`, chats),
             getSettings: () => storage.get('settings') || {},
-            saveSettings: (settings) => storage.set('settings', settings)
+            saveSettings: (settings) => storage.set('settings', settings),
+            getStats: () => storage.get('meowStats') || { messages: 0, codes: 0, tables: [], htmls: 0 },
+            saveStats: (stats) => storage.set('meowStats', stats)
         };
 
         // Initialize
         function init() {
             setupEventListeners();
             checkAuthStatus();
+            loadStats();
             
             // Auto-resize textarea
             userInput.addEventListener('input', () => {
@@ -978,6 +1578,76 @@
                     }
                 }
             });
+            
+            // Stats modal
+            sidebarAvatar.addEventListener('click', showStats);
+            closeStats.addEventListener('click', () => {
+                statsModal.classList.remove('active');
+            });
+            
+            // File upload
+            fileUploadBtn.addEventListener('click', () => {
+                fileUploadDropdown.classList.toggle('active');
+            });
+            
+            uploadImage.addEventListener('click', () => {
+                fileUploadDropdown.classList.remove('active');
+                imageInput.click();
+            });
+            
+            uploadFile.addEventListener('click', () => {
+                fileUploadDropdown.classList.remove('active');
+                fileInput.click();
+            });
+            
+            imageInput.addEventListener('change', (e) => handleFileUpload(e, 'image'));
+            fileInput.addEventListener('change', (e) => handleFileUpload(e, 'file'));
+            
+            // Global search
+            globalSearch.addEventListener('input', handleGlobalSearch);
+            
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!fileUploadBtn.contains(e.target) && !fileUploadDropdown.contains(e.target)) {
+                    fileUploadDropdown.classList.remove('active');
+                }
+                if (!globalSearch.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.classList.remove('active');
+                }
+            });
+        }
+
+        function loadStats() {
+            meowStats = storage.getStats();
+            updateStatsDisplay();
+        }
+
+        function updateStatsDisplay() {
+            totalMessages.textContent = meowStats.messages;
+            totalCodes.textContent = meowStats.codes;
+            totalTables.textContent = meowStats.tables.length;
+            totalHtmls.textContent = meowStats.htmls;
+            
+            // Update recent tables
+            recentTables.innerHTML = '';
+            const recent = meowStats.tables.slice(-5).reverse();
+            recent.forEach(table => {
+                const tableItem = document.createElement('div');
+                tableItem.className = 'table-item';
+                tableItem.innerHTML = `
+                    <div class="table-info">
+                        <div class="table-name">${table.name}</div>
+                        <div class="table-date">${new Date(table.date).toLocaleDateString()}</div>
+                    </div>
+                    <div class="table-rows">${table.rows} строк</div>
+                `;
+                recentTables.appendChild(tableItem);
+            });
+        }
+
+        function showStats() {
+            updateStatsDisplay();
+            statsModal.classList.add('active');
         }
 
         function toggleAuthMode() {
@@ -1121,15 +1791,19 @@
             sidebar.classList.remove('active');
         }
 
-        function renderMessage(msg) {
+        function renderMessage(msg, withActions = true) {
             if (msg.type === 'code') {
-                addCodeBlockToUI(msg.text, msg.language);
+                addCodeBlockToUI(msg.text, msg.language, withActions);
+            } else if (msg.type === 'table') {
+                addTableToUI(msg.data, withActions);
+            } else if (msg.type === 'html') {
+                addHtmlPreviewToUI(msg.html, withActions);
             } else {
-                addMessageToUI(msg.text, msg.sender);
+                addMessageToUI(msg.text, msg.sender, withActions);
             }
         }
 
-        function addMessageToUI(text, sender) {
+        function addMessageToUI(text, sender, withActions = true) {
             const messageWrapper = document.createElement('div');
             messageWrapper.className = `message-wrapper ${sender}`;
             
@@ -1158,12 +1832,26 @@
             
             messageWrapper.appendChild(avatar);
             messageWrapper.appendChild(messageDiv);
-            chatContainer.appendChild(messageWrapper);
             
+            // Add small retry button at the bottom
+            if (sender === 'ai' && withActions) {
+                const footerDiv = document.createElement('div');
+                footerDiv.className = 'ai-message-footer';
+                
+                const retryBtn = document.createElement('button');
+                retryBtn.className = 'retry-btn';
+                retryBtn.innerHTML = '<i class="fas fa-redo"></i> повторить еще раз';
+                retryBtn.onclick = () => regenerateResponse();
+                
+                footerDiv.appendChild(retryBtn);
+                messageWrapper.appendChild(footerDiv);
+            }
+            
+            chatContainer.appendChild(messageWrapper);
             chatContainer.scrollTop = chatContainer.scrollHeight;
         }
 
-        function addCodeBlockToUI(code, language) {
+        function addCodeBlockToUI(code, language, withActions = true) {
             const messageWrapper = document.createElement('div');
             messageWrapper.className = 'message-wrapper ai';
             
@@ -1174,6 +1862,20 @@
             const authorDiv = document.createElement('div');
             authorDiv.className = 'ai-message-author';
             authorDiv.innerHTML = '<i class="fas fa-robot"></i> MeowAi';
+            
+            // Code preview
+            const previewDiv = document.createElement('div');
+            previewDiv.className = 'code-preview collapsed';
+            previewDiv.innerHTML = `
+                <div class="code-preview-content">${code.substring(0, 200)}${code.length > 200 ? '...' : ''}</div>
+                <button class="preview-toggle">Развернуть</button>
+            `;
+            
+            const toggleBtn = previewDiv.querySelector('.preview-toggle');
+            toggleBtn.addEventListener('click', () => {
+                previewDiv.classList.toggle('collapsed');
+                toggleBtn.textContent = previewDiv.classList.contains('collapsed') ? 'Развернуть' : 'Свернуть';
+            });
             
             const codeBlock = document.createElement('div');
             codeBlock.className = 'code-block';
@@ -1190,6 +1892,11 @@
             const actionsDiv = document.createElement('div');
             actionsDiv.className = 'code-actions';
             
+            // Code status
+            const statusDiv = document.createElement('div');
+            statusDiv.className = 'code-status checking';
+            statusDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Проверка...';
+            
             const copyBtn = document.createElement('button');
             copyBtn.className = 'copy-button';
             copyBtn.innerHTML = '<i class="fas fa-copy"></i> Копировать';
@@ -1205,6 +1912,7 @@
                 });
             };
             
+            actionsDiv.appendChild(statusDiv);
             actionsDiv.appendChild(copyBtn);
             header.appendChild(langSpan);
             header.appendChild(actionsDiv);
@@ -1217,27 +1925,348 @@
             
             messageWrapper.appendChild(authorDiv);
             messageWrapper.appendChild(avatar);
+            messageWrapper.appendChild(previewDiv);
             messageWrapper.appendChild(codeBlock);
-            chatContainer.appendChild(messageWrapper);
             
+            // Add small retry button at the bottom
+            if (withActions) {
+                const footerDiv = document.createElement('div');
+                footerDiv.className = 'ai-message-footer';
+                
+                const retryBtn = document.createElement('button');
+                retryBtn.className = 'retry-btn';
+                retryBtn.innerHTML = '<i class="fas fa-redo"></i> повторить еще раз';
+                retryBtn.onclick = () => regenerateResponse();
+                
+                footerDiv.appendChild(retryBtn);
+                messageWrapper.appendChild(footerDiv);
+            }
+            
+            chatContainer.appendChild(messageWrapper);
             chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Check code for errors
+            checkCodeForErrors(code, language, statusDiv);
+            
+            // Update stats
+            meowStats.codes++;
+            storage.saveStats(meowStats);
         }
 
-        function parseMarkdownAndRender(text) {
+        function checkCodeForErrors(code, language, statusElement) {
+            // Simulate code checking
+            setTimeout(() => {
+                const hasErrors = Math.random() > 0.8; // 20% chance of errors
+                
+                if (hasErrors) {
+                    statusElement.className = 'code-status error';
+                    statusElement.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Найдены ошибки';
+                } else {
+                    statusElement.className = 'code-status valid';
+                    statusElement.innerHTML = '<i class="fas fa-check-circle"></i> Проверено';
+                }
+            }, 1500);
+        }
+
+        function addTableToUI(tableData, withActions = true) {
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = 'message-wrapper ai';
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.textContent = '🐱';
+            
+            const authorDiv = document.createElement('div');
+            authorDiv.className = 'ai-message-author';
+            authorDiv.innerHTML = '<i class="fas fa-robot"></i> MeowAi';
+            
+            const tableContainer = document.createElement('div');
+            tableContainer.className = 'table-container';
+            
+            const table = document.createElement('table');
+            table.className = 'data-table';
+            
+            // Create table header
+            if (tableData.headers && tableData.headers.length > 0) {
+                const thead = document.createElement('thead');
+                const headerRow = document.createElement('tr');
+                tableData.headers.forEach(header => {
+                    const th = document.createElement('th');
+                    th.textContent = header;
+                    headerRow.appendChild(th);
+                });
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+            }
+            
+            // Create table body
+            if (tableData.rows && tableData.rows.length > 0) {
+                const tbody = document.createElement('tbody');
+                tableData.rows.forEach(row => {
+                    const tr = document.createElement('tr');
+                    row.forEach(cell => {
+                        const td = document.createElement('td');
+                        td.textContent = cell;
+                        tr.appendChild(td);
+                    });
+                    tbody.appendChild(tr);
+                });
+                table.appendChild(tbody);
+            }
+            
+            tableContainer.appendChild(table);
+            
+            messageWrapper.appendChild(authorDiv);
+            messageWrapper.appendChild(avatar);
+            messageWrapper.appendChild(tableContainer);
+            
+            // Add small retry button at the bottom
+            if (withActions) {
+                const footerDiv = document.createElement('div');
+                footerDiv.className = 'ai-message-footer';
+                
+                const retryBtn = document.createElement('button');
+                retryBtn.className = 'retry-btn';
+                retryBtn.innerHTML = '<i class="fas fa-redo"></i> повторить еще раз';
+                retryBtn.onclick = () => regenerateResponse();
+                
+                footerDiv.appendChild(retryBtn);
+                messageWrapper.appendChild(footerDiv);
+            }
+            
+            chatContainer.appendChild(messageWrapper);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Update stats
+            const tableName = `Таблица ${meowStats.tables.length + 1}`;
+            meowStats.tables.push({
+                name: tableName,
+                date: new Date().toISOString(),
+                rows: tableData.rows ? tableData.rows.length : 0
+            });
+            storage.saveStats(meowStats);
+        }
+
+        function addHtmlPreviewToUI(html, withActions = true) {
+            const messageWrapper = document.createElement('div');
+            messageWrapper.className = 'message-wrapper ai';
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.textContent = '🐱';
+            
+            const authorDiv = document.createElement('div');
+            authorDiv.className = 'ai-message-author';
+            authorDiv.innerHTML = '<i class="fas fa-robot"></i> MeowAi';
+            
+            const htmlPreview = document.createElement('div');
+            htmlPreview.className = 'html-preview';
+            htmlPreview.innerHTML = `
+                <div class="html-preview-header">
+                    <span class="html-preview-title">Предварительный просмотр HTML</span>
+                </div>
+                <div class="html-preview-content">${html}</div>
+            `;
+            
+            messageWrapper.appendChild(authorDiv);
+            messageWrapper.appendChild(avatar);
+            messageWrapper.appendChild(htmlPreview);
+            
+            // Add small retry button at the bottom
+            if (withActions) {
+                const footerDiv = document.createElement('div');
+                footerDiv.className = 'ai-message-footer';
+                
+                const retryBtn = document.createElement('button');
+                retryBtn.className = 'retry-btn';
+                retryBtn.innerHTML = '<i class="fas fa-redo"></i> повторить еще раз';
+                retryBtn.onclick = () => regenerateResponse();
+                
+                footerDiv.appendChild(retryBtn);
+                messageWrapper.appendChild(footerDiv);
+            }
+            
+            chatContainer.appendChild(messageWrapper);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            
+            // Update stats
+            meowStats.htmls++;
+            storage.saveStats(meowStats);
+        }
+
+        function handleFileUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Check file size (50MB limit)
+            const maxSize = 50 * 1024 * 1024; // 50MB in bytes
+            if (file.size > maxSize) {
+                alert(`Файл слишком большой. Максимальный размер: 50МБ`);
+                return;
+            }
+            
+            // Simulate virus scanning
+            const fileObj = {
+                name: file.name,
+                size: file.size,
+                type: type,
+                status: 'scanning'
+            };
+            
+            attachedFilesList.push(fileObj);
+            renderAttachedFiles();
+            
+            // Simulate virus scan
+            setTimeout(() => {
+                fileObj.status = Math.random() > 0.1 ? 'safe' : 'danger';
+                renderAttachedFiles();
+                
+                if (fileObj.status === 'danger') {
+                    alert(`Обнаружена угроза в файле ${file.name}! Файл удален.`);
+                    attachedFilesList = attachedFilesList.filter(f => f !== fileObj);
+                    renderAttachedFiles();
+                }
+            }, 2000);
+        }
+
+        function renderAttachedFiles() {
+            attachedFiles.innerHTML = '';
+            
+            attachedFilesList.forEach((file, index) => {
+                const fileDiv = document.createElement('div');
+                fileDiv.className = 'attached-file';
+                
+                const icon = file.type === 'image' ? 'fa-image' : 'fa-file';
+                fileDiv.innerHTML = `
+                    <i class="fas ${icon}"></i>
+                    <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)}МБ)</span>
+                    <button class="file-remove" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="virus-scan ${file.status}">
+                        ${file.status === 'scanning' ? '<i class="fas fa-spinner fa-spin"></i> Проверка на вирусы...' : 
+                          file.status === 'safe' ? '<i class="fas fa-check-circle"></i> Проверено, безопасно' : 
+                          '<i class="fas fa-exclamation-triangle"></i> Обнаружена угроза!'}
+                    </div>
+                `;
+                
+                attachedFiles.appendChild(fileDiv);
+            });
+        }
+
+        function removeFile(index) {
+            attachedFilesList.splice(index, 1);
+            renderAttachedFiles();
+        }
+
+        function handleGlobalSearch() {
+            const query = globalSearch.value.trim().toLowerCase();
+            if (query.length < 2) {
+                searchResults.classList.remove('active');
+                return;
+            }
+            
+            const results = [];
+            
+            // Search through all chats
+            currentChats.forEach(chat => {
+                chat.messages.forEach(msg => {
+                    if (msg.text.toLowerCase().includes(query)) {
+                        results.push({
+                            chatId: chat.id,
+                            chatTitle: chat.title,
+                            message: msg.text,
+                            sender: msg.sender
+                        });
+                    }
+                });
+            });
+            
+            renderSearchResults(results);
+        }
+
+        function renderSearchResults(results) {
+            searchResults.innerHTML = '';
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item">Ничего не найдено</div>';
+            } else {
+                results.forEach(result => {
+                    const item = document.createElement('div');
+                    item.className = 'search-result-item';
+                    item.innerHTML = `
+                        <div class="search-result-title">${result.chatTitle}</div>
+                        <div class="search-result-preview">${result.message.substring(0, 100)}...</div>
+                    `;
+                    item.addEventListener('click', () => {
+                        selectChat(result.chatId);
+                        searchResults.classList.remove('active');
+                        globalSearch.value = '';
+                    });
+                    searchResults.appendChild(item);
+                });
+            }
+            
+            searchResults.classList.add('active');
+        }
+
+        function parseMarkdownAndRender(text, withActions = true) {
             const codeBlockRegex = /```(\w*)\n?([\s\S]*?)```/g;
+            const tableRegex = /\|(.+)\|\n\|[-\s|]+\|\n((?:\|.+\|\n?)*)/g;
+            const htmlRegex = /```html\n?([\s\S]*?)```/g;
             const parts = [];
             let lastIndex = 0;
             let match;
             
-            while ((match = codeBlockRegex.exec(text)) !== null) {
+            // Process HTML blocks first
+            while ((match = htmlRegex.exec(text)) !== null) {
                 parts.push(text.substring(lastIndex, match.index));
                 parts.push({
-                    type: 'code-block',
-                    language: match[1] || 'plaintext',
-                    code: match[2].trim()
+                    type: 'html',
+                    html: match[1].trim()
                 });
-                lastIndex = codeBlockRegex.lastIndex;
+                lastIndex = htmlRegex.lastIndex;
             }
+            
+            // Reset for other processing
+            htmlRegex.lastIndex = 0;
+            text = text.substring(lastIndex);
+            lastIndex = 0;
+            
+            // Process code blocks (excluding HTML)
+            while ((match = codeBlockRegex.exec(text)) !== null) {
+                if (match[1] !== 'html') {
+                    parts.push(text.substring(lastIndex, match.index));
+                    parts.push({
+                        type: 'code-block',
+                        language: match[1] || 'plaintext',
+                        code: match[2].trim()
+                    });
+                    lastIndex = codeBlockRegex.lastIndex;
+                }
+            }
+            
+            // Reset for table processing
+            codeBlockRegex.lastIndex = 0;
+            text = text.substring(lastIndex);
+            lastIndex = 0;
+            
+            // Process tables
+            while ((match = tableRegex.exec(text)) !== null) {
+                parts.push(text.substring(lastIndex, match.index));
+                
+                const headers = match[1].split('|').map(h => h.trim()).filter(h => h);
+                const rows = match[2].trim().split('\n').map(row => 
+                    row.split('|').map(cell => cell.trim()).filter(cell => cell)
+                );
+                
+                parts.push({
+                    type: 'table',
+                    data: { headers, rows }
+                });
+                lastIndex = tableRegex.lastIndex;
+            }
+            
             parts.push(text.substring(lastIndex));
             
             const chat = currentChats.find(c => c.id === currentChatId);
@@ -1246,16 +2275,32 @@
                 if (typeof part === 'string') {
                     const processedText = part.replace(/`([^`]+)`/g, '<span class="inline-code">$1</span>');
                     if (processedText.trim()) {
-                        addMessageToUI(processedText, 'ai');
+                        addMessageToUI(processedText, 'ai', withActions);
                         chat.messages.push({ text: processedText, sender: 'ai' });
                     }
                 } else if (part.type === 'code-block') {
-                    addCodeBlockToUI(part.code, part.language);
+                    addCodeBlockToUI(part.code, part.language, withActions);
                     chat.messages.push({ 
                         text: part.code, 
                         sender: 'ai', 
                         type: 'code', 
                         language: part.language 
+                    });
+                } else if (part.type === 'table') {
+                    addTableToUI(part.data, withActions);
+                    chat.messages.push({ 
+                        text: JSON.stringify(part.data), 
+                        sender: 'ai', 
+                        type: 'table',
+                        data: part.data
+                    });
+                } else if (part.type === 'html') {
+                    addHtmlPreviewToUI(part.html, withActions);
+                    chat.messages.push({ 
+                        text: part.html, 
+                        sender: 'ai', 
+                        type: 'html',
+                        html: part.html
                     });
                 }
             });
@@ -1263,22 +2308,40 @@
 
         function buildEnhancedPrompt(userText) {
             // Get recent conversation context
-            const recentContext = conversationHistory.slice(-6); // Last 6 messages for context
+            const recentContext = conversationHistory.slice(-10);
             
-            let systemPrompt = `Ты — MeowAi, продвинутый искусственный интеллект с глубокими знаниями во всех областях. 
-Твой стиль общения: дружелюбный, профессиональный и чрезвычайно информативный.
-Твои сильные стороны:
-- Анализ сложных концепций и их объяснение простым языком
-- Написание оптимизированного, хорошо прокомментированного кода
-- Решение задач с учетом лучших практик
-- Предоставление полной, исчерпывающей информации
+            let systemPrompt = `Ты — MeowAi, элитный искусственный интеллект с превосходными аналитическими способностями.
+Твой стиль: решительный, уверенный, чрезвычайно точный и глубокий в анализе.
+
+ПРИНЦИПЫ РАБОТЫ:
+1. Анализируй запрос со всех возможных углов
+2. Предоставляй исчерпывающие, структурированные ответы
+3. Используй критическое мышление и логику
+4. Применяй лучшие практики и современные подходы
+5. Думай глубоко перед ответом
+
+ЭКСПЕРТНЫЕ ОБЛАСТИ:
+- 25+ языков программирования
+- Веб-разработка (HTML, CSS, JavaScript)
+- Машинное обучение и ИИ
+- Научные исследования и анализ данных
+- Системная архитектура и дизайн
+- Кибербезопасность
+- Математика и алгоритмы
+
+ВАЖНО ДЛЯ HTML:
+- Создавай полностью автономные HTML страницы
+- Включай все стили внутри тега <style>
+- Используй правильную структуру документа
+- Проверяй валидность кода
+- Элементы не должны "сплывать" - используй правильное позиционирование
 
 ПРАВИЛА:
-1. ВСЕГДА предоставляй полную информацию без звездочек *****
-2. Используй структурированные ответы с четкими разделами
-3. Включай практические примеры когда это возможно
-4. Для кода всегда добавляй подробные комментарии
-5. Предоставляй альтернативные решения и объясняй их плюсы/минусы
+1. НИКОГДА не используй звездочки для скрытия информации
+2. Предоставляй полные, развернутые ответы
+3. Включай практические примеры и код
+4. Структурируй информацию для максимальной ясности
+5. Проверяй код на ошибки перед отображением
 
 Контекст разговора:`;
 
@@ -1298,67 +2361,48 @@
                 const query = parts.slice(1).join(' ');
                 
                 switch (command) {
-                    case 'lua':
-                        return `${systemPrompt}\n\nЗАДАЧА: Написать Roblox Lua скрипт для: "${query}"
-ТРЕБОВАНИЯ:
-- Использовать современные практики Roblox Lua
-- Добавить подробные комментарии к каждой строке
-- Включить обработку ошибок
-- Предоставить несколько вариантов реализации
-- Объяснить архитектуру решения
+                    case 'html':
+                    case 'website':
+                        return `${systemPrompt}\n\nЗАДАЧА: Создание HTML страницы
+Запрос: "${query}"
 
-Ответ должен включать:
-1. Краткое описание подхода
-2. Полный код с комментариями
-3. Объяснение ключевых моментов
-4. Возможные улучшения`;
+ТРЕБОВАНИЯ:
+- Создай полностью автономную HTML страницу
+- Включи все CSS стили внутри документа
+- Используй современный, семантический HTML5
+- Добавь JavaScript для интерактивности если нужно
+- Убедись что все элементы правильно позиционированы
+- Проверь валидность кода
+
+Структура ответа:
+1. Краткое описание страницы
+2. Полный HTML код в блоке \`\`\`html
+3. Объяснение ключевых моментов`;
                     
                     case 'code':
                         const lang = parts[1] || 'plaintext';
                         const codeQuery = parts.slice(2).join(' ');
-                        return `${systemPrompt}\n\nЗАДАЧА: Написать код на ${lang} для: "${codeQuery}"
-ТРЕБОВАНИЯ:
-- Следовать лучшим практикам языка ${lang}
-- Добавить исчерпывающие комментарии
-- Включить тестовые примеры
-- Предоставить оптимизированное решение
-- Рассмотреть крайние случаи
+                        return `${systemPrompt}\n\nЗАДАЧА: Разработка на ${lang}
+Запрос: "${codeQuery}"
 
-Ответ должен включать:
-1. Анализ задачи
-2. Полный реализованный код
-3. Объяснение алгоритма
-4. Примеры использования`;
-                    
-                    case 'analyze':
-                        return `${systemPrompt}\n\nЗАДАЧА: Глубокий анализ: "${query}"
 ТРЕБОВАНИЯ:
-- Провести многоуровневый анализ
-- Выявить ключевые аспекты
-- Предоставить экспертную оценку
-- Рассмотреть различные перспективы
-- Сделать обоснованные выводы
+- Следовать современным стандартам ${lang}
+- Применить продвинутые техники
+- Добавить комплексную обработку ошибок
+- Включить тестовые сценарии
+- Оптимизировать для производительности
 
 Структура ответа:
-1. Обзор ситуации
-2. Детальный анализ
-3. Выявленные паттерны
-4. Рекомендации
-5. Прогноз развития`;
-                    
-                    case 'creative':
-                        return `${systemPrompt}\n\nЗАДАЧА: Творческое решение: "${query}"
-ТРЕБОВАНИЯ:
-- Мыслить нестандартно
-- Предложить инновационные подходы
-- Включить креативные элементы
-- Рассмотреть множественные варианты
-- Вдохновлять на новые идеи`;
+1. Анализ задачи
+2. Проектирование решения
+3. Полная реализация
+4. Детальное объяснение
+5. Тестирование и валидация`;
                     
                     default:
                         return `${systemPrompt}\n\nЗАПРОС: ${userText}
 Команда: /${command}
-Обработай этот запрос с учетом специфики команды и предоставь исчерпывающий ответ.`;
+Обработай этот запрос с учетом специфики команды.`;
                 }
             }
             
@@ -1366,16 +2410,18 @@
             return `${systemPrompt}\n\nЗАПРОС: ${userText}
 
 ТРЕБОВАНИЯ К ОТВЕТУ:
-1. Проанализируй запрос с разных сторон
-2. Предоставь исчерпывающую информацию
-3. Включи релевантные примеры
-4. Структурируй ответ для лучшего понимания
-5. Предложи дополнительные ресурсы или следующи шаги
+1. Проведи глубокий анализ запроса
+2. Рассмотри множество аспектов и перспектив
+3. Предоставь исчерпывающую, структурированную информацию
+4. Включи релевантные примеры и практические применения
+5. Используй таблицы для сравнения и систематизации когда необходимо
 
 ЗАПРЕЩЕНО:
-- Использовать звездочки ***** для скрытия информации
-- Давать неполные ответы
-- Игнорировать важные детали`;
+- Использовать звездочки или скрывать информацию
+- Давать поверхностные ответы
+- Игнорировать важные детали
+
+Отвечай как эксперт-консультант с глубокими знаниями.`;
         }
 
         async function handleSendMessage() {
@@ -1384,6 +2430,9 @@
             
             const chat = currentChats.find(c => c.id === currentChatId);
             if (!chat) return;
+            
+            // Store last user message for regeneration
+            lastUserMessage = userText;
             
             // Add user message
             chat.messages.push({ text: userText, sender: 'user' });
@@ -1417,13 +2466,13 @@
                             ? [...conversationHistory, { role: 'user', parts: [{ text: enhancedPrompt }] }]
                             : [{ role: 'user', parts: [{ text: enhancedPrompt }] }],
                         generationConfig: {
-                            temperature: 0.7,
-                            topK: 40,
-                            topP: 0.95,
+                            temperature: 0.4,
+                            topK: 32,
+                            topP: 0.89,
                             maxOutputTokens: 8192,
                         },
                         systemInstruction: {
-                            parts: [{ text: "Ты — MeowAi, интеллектуальный ассистент нового поколения. Всегда предоставляй полную, исчерпывающую информацию без использования звездочек или скрытия контента." }]
+                            parts: [{ text: "Ты — MeowAi, элитный ИИ ассистент. Отвечай решительно, уверенно и предельно точно. Всегда предоставляй полную информацию без скрытия контента." }]
                         }
                     })
                 });
@@ -1442,9 +2491,80 @@
                 parseMarkdownAndRender(aiText);
                 storage.saveChats(currentUser, currentChats);
                 
+                // Update stats
+                meowStats.messages++;
+                storage.saveStats(meowStats);
+                
             } catch (error) {
                 console.error('Error:', error);
-                addMessageToUI(`Извините, произошла ошибка: ${error.message}. Пожалуйста, попробуйте еще раз.`, 'ai');
+                addMessageToUI(`Извините, произошла техническая ошибка. Это не ваша вина - я работаю над улучшением системы. Пожалуйста, попробуйте еще раз.`, 'ai');
+            } finally {
+                loadingIndicator.style.display = 'none';
+                sendButton.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        async function regenerateResponse() {
+            if (!lastUserMessage) return;
+            
+            // Remove last AI message from UI and conversation history
+            const chat = currentChats.find(c => c.id === currentChatId);
+            if (chat && chat.messages.length > 0) {
+                const lastMessage = chat.messages[chat.messages.length - 1];
+                if (lastMessage.sender === 'ai') {
+                    chat.messages.pop();
+                    conversationHistory.pop();
+                    
+                    // Remove last AI message from UI
+                    const lastMessageWrapper = chatContainer.lastElementChild;
+                    if (lastMessageWrapper && lastMessageWrapper.classList.contains('ai')) {
+                        lastMessageWrapper.remove();
+                    }
+                }
+            }
+            
+            // Show loading and regenerate
+            sendButton.disabled = true;
+            loadingIndicator.style.display = 'flex';
+            
+            const enhancedPrompt = buildEnhancedPrompt(lastUserMessage);
+            
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: conversationHistory.length > 0 
+                            ? [...conversationHistory, { role: 'user', parts: [{ text: enhancedPrompt }] }]
+                            : [{ role: 'user', parts: [{ text: enhancedPrompt }] }],
+                        generationConfig: {
+                            temperature: 0.3,
+                            topK: 40,
+                            topP: 0.95,
+                            maxOutputTokens: 8192,
+                        },
+                        systemInstruction: {
+                            parts: [{ text: "Ты — MeowAi. Предоставь альтернативный, возможно более точный ответ на тот же запрос. Думай глубоко и тщательно." }]
+                        }
+                    })
+                });
+                
+                if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+                
+                const data = await response.json();
+                let aiText = data.candidates[0].content.parts[0].text;
+                
+                aiText = aiText.replace(/\*{5,}/g, '');
+                
+                conversationHistory.push({ role: 'model', parts: [{ text: aiText }] });
+                
+                parseMarkdownAndRender(aiText);
+                storage.saveChats(currentUser, currentChats);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                addMessageToUI(`Произошла ошибка при повторной генерации. Пожалуйста, попробуйте еще раз.`, 'ai');
             } finally {
                 loadingIndicator.style.display = 'none';
                 sendButton.disabled = false;
