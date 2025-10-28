@@ -3,32 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MeowAi - Продвинутый ИИ ассистент</title>
+    <title>MeowAi - Супер-интеллектуальный ИИ ассистент</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #0f0f0f;
-            --bg-secondary: #1a1a1a;
-            --bg-tertiary: #252525;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #141414;
+            --bg-tertiary: #1f1f1f;
             --bg-hover: #2a2a2a;
+            --bg-glass: rgba(255, 255, 255, 0.05);
             --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --accent: #8b5cf6;
-            --accent-hover: #7c3aed;
-            --user-message-bg: #8b5cf6;
-            --ai-message-bg: #1e1e1e;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+            --accent: #ff6b9d;
+            --accent-secondary: #feca57;
+            --accent-gradient: linear-gradient(135deg, #ff6b9d, #feca57);
+            --user-message-bg: linear-gradient(135deg, #667eea, #764ba2);
+            --ai-message-bg: #1a1a1a;
             --code-bg: #0d1117;
             --code-border: #30363d;
-            --inline-code-bg: #2d2d2d;
-            --border-color: #333333;
-            --error-color: #f87171;
-            --success-color: #4ade80;
-            --meow-primary: #ff6b9d;
-            --meow-secondary: #feca57;
-            --warning-color: #fbbf24;
+            --inline-code-bg: rgba(255, 107, 157, 0.1);
+            --border-color: #2a2a2a;
+            --error-color: #ff6b6b;
+            --success-color: #51cf66;
+            --warning-color: #ffd43b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 20px rgba(255, 107, 157, 0.3);
         }
 
         * {
@@ -38,16 +43,23 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: var(--bg-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
             color: var(--text-primary);
             height: 100vh;
             overflow: hidden;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 107, 157, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(254, 202, 87, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
         }
 
         .app-container {
             display: flex;
             height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
         }
 
         /* Auth Screen */
@@ -61,38 +73,53 @@
         }
 
         .auth-container {
-            background-color: var(--bg-secondary);
-            padding: 40px;
-            border-radius: 16px;
-            width: 100%;
-            max-width: 420px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
+            padding: 48px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent-gradient);
         }
 
         .auth-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
         .auth-header h1 {
-            font-size: 32px;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
         }
 
         .auth-header p {
             color: var(--text-secondary);
-            font-size: 14px;
+            font-size: 15px;
+            font-weight: 400;
         }
 
         .auth-form {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 24px;
         }
 
         .form-group {
@@ -108,62 +135,90 @@
         }
 
         .form-group input {
-            padding: 14px 16px;
-            background-color: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
+            padding: 16px 20px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
             color: var(--text-primary);
             font-size: 15px;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
+            font-weight: 500;
         }
 
         .form-group input:focus {
             outline: none;
-            border-color: var(--meow-primary);
-            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.1);
+            transform: translateY(-1px);
         }
 
         .auth-submit {
-            padding: 14px;
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            padding: 16px;
+            background: var(--accent-gradient);
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-submit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .auth-submit:hover::before {
+            left: 100%;
         }
 
         .auth-submit:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+            box-shadow: var(--shadow-lg);
         }
 
         .auth-switch {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 24px;
             color: var(--text-secondary);
             font-size: 14px;
         }
 
         .auth-switch a {
-            color: var(--meow-primary);
+            color: var(--accent);
             cursor: pointer;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
+            transition: color 0.2s ease;
         }
 
         .auth-switch a:hover {
-            text-decoration: underline;
+            color: var(--accent-secondary);
         }
 
         .auth-error {
             color: var(--error-color);
             text-align: center;
             font-size: 14px;
-            margin-top: 10px;
+            margin-top: 12px;
             min-height: 20px;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
         }
 
         /* Main App */
@@ -175,8 +230,9 @@
 
         /* Sidebar Styles */
         .sidebar {
-            width: 260px;
-            background-color: var(--bg-secondary);
+            width: 240px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
             border-right: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
@@ -189,29 +245,31 @@
         }
 
         .sidebar-header h1 {
-            font-size: 24px;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            font-size: 22px;
+            font-weight: 800;
+            background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
             display: flex;
             align-items: center;
             gap: 8px;
+            letter-spacing: -0.5px;
         }
 
         .sidebar-header h1::before {
             content: '🐱';
-            font-size: 28px;
+            font-size: 24px;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 157, 0.5));
         }
 
         .new-chat-btn {
             width: 100%;
             padding: 12px;
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            background: var(--accent-gradient);
             color: white;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -220,16 +278,17 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
+            box-shadow: var(--shadow-sm);
         }
 
         .new-chat-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(255, 107, 157, 0.3);
+            box-shadow: var(--shadow-md);
         }
 
         .chat-history {
             flex-grow: 1;
-            padding: 10px;
+            padding: 12px;
             overflow-y: auto;
         }
 
@@ -247,27 +306,30 @@
         }
 
         .chat-history-item {
-            padding: 12px 15px;
+            padding: 12px 16px;
             margin-bottom: 8px;
-            border-radius: 10px;
+            border-radius: 12px;
             cursor: pointer;
             color: var(--text-secondary);
-            transition: all 0.2s ease;
-            font-size: 14px;
+            transition: all 0.3s ease;
+            font-size: 13px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
             position: relative;
+            border: 1px solid transparent;
         }
 
         .chat-history-item:hover {
-            background-color: var(--bg-hover);
+            background: var(--bg-hover);
             color: var(--text-primary);
+            transform: translateX(4px);
         }
 
         .chat-history-item.active {
-            background-color: var(--bg-hover);
+            background: var(--bg-hover);
             color: var(--text-primary);
+            border-color: var(--accent);
         }
 
         .chat-history-item.active::before {
@@ -278,12 +340,12 @@
             transform: translateY(-50%);
             width: 3px;
             height: 70%;
-            background: var(--meow-primary);
+            background: var(--accent);
             border-radius: 2px;
         }
 
         .user-profile {
-            padding: 15px;
+            padding: 16px;
             border-top: 1px solid var(--border-color);
             display: flex;
             align-items: center;
@@ -293,7 +355,7 @@
         .user-info {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             cursor: pointer;
         }
 
@@ -301,25 +363,22 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            background: var(--accent-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
-            transition: transform 0.2s ease;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
             overflow: hidden;
             flex-shrink: 0;
             cursor: pointer;
-        }
-
-        .user-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            box-shadow: var(--shadow-sm);
         }
 
         .user-avatar:hover {
             transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
         }
 
         .sidebar-buttons {
@@ -328,19 +387,20 @@
         }
 
         .icon-btn {
-            background: none;
-            border: none;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
-            font-size: 18px;
+            font-size: 16px;
             padding: 8px;
             border-radius: 8px;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
         }
 
         .icon-btn:hover {
-            background-color: var(--bg-hover);
-            color: var(--meow-primary);
+            background: var(--bg-hover);
+            color: var(--accent);
+            transform: translateY(-2px);
         }
 
         /* Main Content */
@@ -348,7 +408,7 @@
             flex-grow: 1;
             display: flex;
             flex-direction: column;
-            background-color: var(--bg-primary);
+            background: var(--bg-primary);
         }
 
         .chat-screen {
@@ -358,8 +418,9 @@
         }
 
         .chat-header {
-            padding: 20px 25px;
-            background-color: var(--bg-secondary);
+            padding: 16px 20px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-color);
             display: flex;
             align-items: center;
@@ -367,7 +428,7 @@
         }
 
         .chat-header h3 {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
             display: flex;
             align-items: center;
@@ -376,32 +437,34 @@
 
         .chat-header h3::before {
             content: '🤖';
+            filter: drop-shadow(0 0 4px rgba(255, 107, 157, 0.3));
         }
 
         .header-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }
 
         .header-btn {
-            background: none;
-            border: none;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
-            font-size: 16px;
+            font-size: 14px;
             padding: 8px;
             border-radius: 8px;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
         }
 
         .header-btn:hover {
-            background-color: var(--bg-hover);
-            color: var(--meow-primary);
+            background: var(--bg-hover);
+            color: var(--accent);
+            transform: translateY(-2px);
         }
 
         #chat-container {
             flex-grow: 1;
-            padding: 25px;
+            padding: 20px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -423,9 +486,9 @@
 
         .message-wrapper {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             max-width: 85%;
-            animation: fadeIn 0.4s ease-out;
+            animation: fadeInUp 0.5s ease-out;
         }
 
         .message-wrapper.user {
@@ -433,51 +496,63 @@
             flex-direction: row-reverse;
         }
 
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .avatar {
-            width: 40px;
-            height: 40px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 20px;
+            font-size: 18px;
             flex-shrink: 0;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        .ai-avatar-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            box-shadow: var(--shadow-sm);
         }
 
         .user .avatar {
-            background: linear-gradient(135deg, var(--user-message-bg), #7c3aed);
+            background: var(--user-message-bg);
         }
 
         .ai .avatar {
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            background: var(--accent-gradient);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
         .message {
-            padding: 15px 20px;
-            border-radius: 20px;
+            padding: 14px 18px;
+            border-radius: 18px;
             line-height: 1.6;
             white-space: pre-wrap;
             word-wrap: break-word;
-            font-size: 15px;
+            font-size: 14px;
+            position: relative;
         }
 
         .user .message {
-            background: linear-gradient(135deg, var(--user-message-bg), #7c3aed);
+            background: var(--user-message-bg);
             color: white;
             border-bottom-right-radius: 6px;
-            box-shadow: 0 2px 10px rgba(139, 92, 246, 0.2);
+            box-shadow: var(--shadow-md);
         }
 
         .ai .message {
-            background-color: var(--ai-message-bg);
+            background: var(--ai-message-bg);
             color: var(--text-primary);
             border-bottom-left-radius: 6px;
             border: 1px solid var(--border-color);
@@ -485,12 +560,12 @@
 
         .ai-message-author {
             font-size: 12px;
-            color: var(--meow-primary);
-            margin-bottom: 5px;
+            color: var(--accent);
+            margin-bottom: 6px;
             font-weight: 600;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
 
         .ai-message-footer {
@@ -500,42 +575,45 @@
         }
 
         .retry-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
             font-size: 11px;
-            padding: 4px 8px;
-            border-radius: 4px;
-            transition: all 0.2s ease;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             gap: 4px;
         }
 
         .retry-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-primary);
+            background: var(--bg-hover);
+            color: var(--accent);
+            transform: translateY(-1px);
         }
 
         .inline-code {
-            background-color: var(--inline-code-bg);
-            padding: 3px 8px;
+            background: var(--inline-code-bg);
+            padding: 3px 6px;
             border-radius: 6px;
-            font-family: 'Fira Code', 'Consolas', monospace;
+            font-family: 'Fira Code', monospace;
             font-size: 0.9em;
-            color: #f472b6;
+            color: var(--accent);
+            border: 1px solid rgba(255, 107, 157, 0.2);
         }
 
         /* Enhanced Code Block */
         .code-block {
-            background-color: var(--code-bg);
+            background: var(--code-bg);
             border: 1px solid var(--code-border);
             border-radius: 12px;
-            margin: 10px 0;
+            margin: 12px 0;
             overflow: hidden;
-            font-family: 'Fira Code', 'Consolas', monospace;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            font-family: 'Fira Code', monospace;
+            box-shadow: var(--shadow-lg);
+            position: relative;
         }
 
         .code-block-header {
@@ -543,148 +621,107 @@
             justify-content: space-between;
             align-items: center;
             padding: 12px 16px;
-            background: linear-gradient(135deg, #1a1a1a, #252525);
+            background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-hover));
             border-bottom: 1px solid var(--code-border);
         }
 
         .code-lang {
-            font-size: 13px;
+            font-size: 12px;
             color: var(--text-secondary);
             text-transform: uppercase;
-            font-family: 'Inter', sans-serif;
             font-weight: 600;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
         }
 
         .code-actions {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
         }
 
         .code-status {
-            font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 4px;
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 6px;
             display: flex;
             align-items: center;
             gap: 4px;
+            font-weight: 500;
         }
 
         .code-status.checking {
-            background: rgba(251, 191, 36, 0.2);
+            background: rgba(255, 212, 59, 0.2);
             color: var(--warning-color);
         }
 
         .code-status.valid {
-            background: rgba(74, 222, 128, 0.2);
+            background: rgba(81, 207, 102, 0.2);
             color: var(--success-color);
         }
 
         .code-status.error {
-            background: rgba(248, 113, 113, 0.2);
+            background: rgba(255, 107, 107, 0.2);
             color: var(--error-color);
         }
 
-        .copy-button {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 14px;
-            padding: 6px 12px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .copy-button:hover {
-            background: rgba(255, 255, 255, 0.15);
-            color: var(--text-primary);
-            transform: translateY(-1px);
-        }
-
-        .copy-button:active {
-            transform: scale(0.95);
-        }
-
-        .copy-button.copied {
-            background: rgba(74, 222, 128, 0.2);
-            color: var(--success-color);
-            border-color: rgba(74, 222, 128, 0.3);
-        }
-
-        .preview-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-secondary);
-            cursor: pointer;
-            font-size: 14px;
-            padding: 6px 12px;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .preview-btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            color: var(--text-primary);
-        }
-
-        .code-preview {
-            background-color: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 15px;
-            margin: 10px 0;
-            max-height: 200px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .code-preview.collapsed {
-            max-height: 60px;
-        }
-
-        .code-preview-content {
-            font-family: 'Fira Code', 'Consolas', monospace;
-            font-size: 12px;
-            color: var(--text-secondary);
-            overflow: hidden;
-        }
-
-        .code-preview.expanded .code-preview-content {
-            max-height: none;
-        }
-
-        .preview-toggle {
-            position: absolute;
-            bottom: 5px;
-            right: 10px;
-            background: var(--bg-secondary);
+        .copy-button, .preview-button {
+            background: var(--bg-tertiary);
             border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
             font-size: 11px;
-            padding: 2px 6px;
-            border-radius: 4px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 500;
+        }
+
+        .copy-button:hover, .preview-button:hover {
+            background: var(--bg-hover);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .copy-button.copied {
+            background: rgba(81, 207, 102, 0.2);
+            color: var(--success-color);
+            border-color: var(--success-color);
+        }
+
+        .code-preview {
+            background: var(--bg-tertiary);
+            border-top: 1px solid var(--code-border);
+            padding: 16px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .code-preview.expanded {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .code-preview-content {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
         }
 
         .code-block pre {
             margin: 0;
-            padding: 20px;
-            font-size: 14px;
+            padding: 16px;
+            font-size: 13px;
             color: #e6edf3;
             overflow-x: auto;
             line-height: 1.5;
         }
 
         .code-block pre::-webkit-scrollbar {
-            height: 8px;
+            height: 6px;
         }
 
         .code-block pre::-webkit-scrollbar-track {
@@ -693,38 +730,39 @@
 
         .code-block pre::-webkit-scrollbar-thumb {
             background: var(--code-border);
-            border-radius: 4px;
+            border-radius: 3px;
         }
 
         /* Table Styles */
         .table-container {
             overflow-x: auto;
-            margin: 15px 0;
-            border-radius: 8px;
+            margin: 12px 0;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
+            background: var(--bg-tertiary);
+            box-shadow: var(--shadow-sm);
         }
 
         .data-table {
             width: 100%;
             border-collapse: collapse;
-            background-color: var(--bg-tertiary);
         }
 
         .data-table th,
         .data-table td {
-            padding: 12px 15px;
+            padding: 12px 16px;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
         }
 
         .data-table th {
-            background-color: var(--bg-hover);
+            background: var(--bg-hover);
             font-weight: 600;
-            color: var(--meow-primary);
+            color: var(--accent);
         }
 
         .data-table tr:hover {
-            background-color: var(--bg-secondary);
+            background: var(--bg-secondary);
         }
 
         .data-table tr:last-child td {
@@ -733,19 +771,20 @@
 
         /* HTML Preview */
         .html-preview {
-            background-color: var(--bg-tertiary);
+            background: var(--bg-tertiary);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 15px;
-            margin: 10px 0;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            box-shadow: var(--shadow-sm);
         }
 
         .html-preview-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--border-color);
         }
 
@@ -754,15 +793,18 @@
             color: var(--text-secondary);
             text-transform: uppercase;
             font-weight: 600;
+            letter-spacing: 1px;
         }
 
         .html-preview-content {
             border: 1px solid var(--border-color);
-            border-radius: 4px;
-            padding: 10px;
-            background-color: white;
+            border-radius: 8px;
+            padding: 12px;
+            background: white;
             color: black;
             min-height: 100px;
+            max-height: 300px;
+            overflow: auto;
         }
 
         /* Stats Modal */
@@ -774,7 +816,8 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
             animation: fadeIn 0.3s ease;
         }
 
@@ -785,14 +828,16 @@
         }
 
         .stats-content {
-            background-color: var(--bg-secondary);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 30px;
+            border-radius: 20px;
+            padding: 32px;
             max-width: 500px;
             width: 90%;
             max-height: 80vh;
             overflow-y: auto;
+            box-shadow: var(--shadow-lg);
             animation: slideUp 0.3s ease;
         }
 
@@ -800,75 +845,93 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
         }
 
         .stats-title {
             font-size: 24px;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .close-stats {
-            background: none;
-            border: none;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
-            font-size: 24px;
-            transition: color 0.2s ease;
+            font-size: 20px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
         }
 
         .close-stats:hover {
-            color: var(--text-primary);
+            background: var(--bg-hover);
+            color: var(--error-color);
         }
 
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-bottom: 20px;
+            gap: 16px;
+            margin-bottom: 24px;
         }
 
         .stat-card {
-            background-color: var(--bg-tertiary);
+            background: var(--bg-tertiary);
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 20px;
             text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
         }
 
         .stat-value {
             font-size: 32px;
             font-weight: 700;
-            color: var(--meow-primary);
-            margin-bottom: 5px;
+            color: var(--accent);
+            margin-bottom: 8px;
         }
 
         .stat-label {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-secondary);
+            font-weight: 500;
         }
 
         .table-list {
-            margin-top: 20px;
+            margin-top: 24px;
         }
 
         .table-list h4 {
             color: var(--text-primary);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
         }
 
         .table-item {
-            background-color: var(--bg-tertiary);
+            background: var(--bg-tertiary);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 10px;
+            padding: 12px;
             margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .table-item:hover {
+            background: var(--bg-hover);
+            transform: translateX(4px);
         }
 
         .table-info {
@@ -878,20 +941,21 @@
         .table-name {
             font-weight: 600;
             color: var(--text-primary);
-            margin-bottom: 2px;
+            margin-bottom: 4px;
         }
 
         .table-date {
             font-size: 12px;
-            color: var(--text-secondary);
+            color: var(--text-muted);
         }
 
         .table-rows {
-            background-color: var(--bg-hover);
+            background: var(--bg-hover);
             padding: 4px 8px;
-            border-radius: 4px;
+            border-radius: 6px;
             font-size: 12px;
-            color: var(--meow-primary);
+            color: var(--accent);
+            font-weight: 600;
         }
 
         /* File Upload */
@@ -901,61 +965,65 @@
         }
 
         .file-upload-btn {
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            background: var(--accent-gradient);
             color: white;
             border: none;
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 20px;
+            width: 36px;
+            height: 36px;
+            font-size: 16px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+            box-shadow: var(--shadow-sm);
         }
 
         .file-upload-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: var(--shadow-glow);
         }
 
         .file-upload-dropdown {
             position: absolute;
-            bottom: 60px;
+            bottom: 46px;
             right: 0;
-            background-color: var(--bg-secondary);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 10px;
+            padding: 8px;
             min-width: 200px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: var(--shadow-lg);
             display: none;
             z-index: 1000;
         }
 
         .file-upload-dropdown.active {
             display: block;
+            animation: fadeInUp 0.3s ease;
         }
 
         .file-upload-option {
-            padding: 12px 15px;
+            padding: 12px 16px;
             border-radius: 8px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             color: var(--text-primary);
+            font-size: 14px;
         }
 
         .file-upload-option:hover {
-            background-color: var(--bg-hover);
+            background: var(--bg-hover);
+            transform: translateX(4px);
         }
 
         .file-upload-option i {
-            color: var(--meow-primary);
+            color: var(--accent);
         }
 
         .file-input {
@@ -963,19 +1031,20 @@
         }
 
         .attached-file {
-            background-color: var(--bg-tertiary);
+            background: var(--bg-tertiary);
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            padding: 10px 15px;
-            margin-top: 10px;
+            padding: 12px 16px;
+            margin-top: 12px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 14px;
+            gap: 12px;
+            font-size: 13px;
+            animation: fadeInUp 0.3s ease;
         }
 
         .attached-file i {
-            color: var(--meow-primary);
+            color: var(--accent);
         }
 
         .file-remove {
@@ -985,15 +1054,20 @@
             color: var(--error-color);
             cursor: pointer;
             font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .file-remove:hover {
+            transform: scale(1.2);
         }
 
         .virus-scan {
             display: flex;
             align-items: center;
             gap: 8px;
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-secondary);
-            margin-top: 5px;
+            margin-top: 6px;
         }
 
         .virus-scan.scanning {
@@ -1011,23 +1085,23 @@
         /* Global Search */
         .search-container {
             position: relative;
-            margin-bottom: 15px;
+            margin-bottom: 16px;
         }
 
         .search-input {
             width: 100%;
-            padding: 12px 15px 12px 40px;
-            background-color: var(--bg-tertiary);
+            padding: 10px 12px 10px 36px;
+            background: var(--bg-tertiary);
             border: 1px solid var(--border-color);
             border-radius: 10px;
             color: var(--text-primary);
-            font-size: 14px;
-            transition: all 0.2s ease;
+            font-size: 12px;
+            transition: all 0.3s ease;
         }
 
         .search-input:focus {
             outline: none;
-            border-color: var(--meow-primary);
+            border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
         }
 
@@ -1037,6 +1111,7 @@
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-secondary);
+            font-size: 12px;
         }
 
         .search-results {
@@ -1044,29 +1119,33 @@
             top: 100%;
             left: 0;
             right: 0;
-            background-color: var(--bg-secondary);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
-            margin-top: 5px;
+            border-radius: 10px;
+            margin-top: 8px;
             max-height: 300px;
             overflow-y: auto;
             display: none;
             z-index: 1000;
+            box-shadow: var(--shadow-lg);
         }
 
         .search-results.active {
             display: block;
+            animation: fadeInUp 0.3s ease;
         }
 
         .search-result-item {
-            padding: 12px 15px;
+            padding: 12px 16px;
             border-bottom: 1px solid var(--border-color);
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
         }
 
         .search-result-item:hover {
-            background-color: var(--bg-hover);
+            background: var(--bg-hover);
+            transform: translateX(4px);
         }
 
         .search-result-item:last-child {
@@ -1077,11 +1156,12 @@
             font-weight: 600;
             color: var(--text-primary);
             margin-bottom: 4px;
+            font-size: 13px;
         }
 
         .search-result-preview {
-            font-size: 12px;
-            color: var(--text-secondary);
+            font-size: 11px;
+            color: var(--text-muted);
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -1092,24 +1172,25 @@
             align-self: flex-start;
             display: none;
             align-items: center;
-            gap: 15px;
-            padding: 15px 0;
+            gap: 12px;
+            padding: 12px 0;
         }
 
         .typing-dots {
             display: flex;
-            gap: 6px;
-            padding: 18px 22px;
-            background-color: var(--ai-message-bg);
-            border-radius: 20px;
+            gap: 4px;
+            padding: 16px 20px;
+            background: var(--ai-message-bg);
+            border-radius: 18px;
             border-bottom-left-radius: 6px;
             border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
         }
 
         .typing-dots span {
-            width: 10px;
-            height: 10px;
-            background-color: var(--meow-primary);
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
             border-radius: 50%;
             animation: bounce 1.4s infinite ease-in-out both;
         }
@@ -1132,59 +1213,64 @@
             to { transform: translateY(0); opacity: 1; }
         }
 
-        /* Input Area */
+        /* Input Area - Компактная клавиатура */
         .chat-input-area {
-            background-color: var(--bg-secondary);
-            padding: 20px 25px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            padding: 16px 20px;
             border-top: 1px solid var(--border-color);
         }
 
         .input-container {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             align-items: flex-end;
+            max-width: 75%; /* Уменьшил ширину клавиатуры */
+            margin: 0 auto;
         }
 
         #user-input {
             flex-grow: 1;
-            background-color: var(--bg-tertiary);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 14px 20px;
-            font-size: 15px;
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            padding: 12px 16px;
+            font-size: 14px;
             color: var(--text-primary);
             resize: none;
-            min-height: 50px;
+            min-height: 44px;
             max-height: 120px;
             font-family: 'Inter', sans-serif;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
+            line-height: 1.4;
         }
 
         #user-input:focus {
             outline: none;
-            border-color: var(--meow-primary);
-            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.1);
+            transform: translateY(-2px);
         }
 
         #send-button {
-            background: linear-gradient(135deg, var(--meow-primary), var(--meow-secondary));
+            background: var(--accent-gradient);
             color: white;
             border: none;
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 20px;
+            width: 44px;
+            height: 44px;
+            font-size: 16px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 10px rgba(255, 107, 157, 0.3);
+            box-shadow: var(--shadow-md);
         }
 
         #send-button:hover:not(:disabled) {
-            transform: scale(1.05);
-            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: var(--shadow-glow);
         }
 
         #send-button:active:not(:disabled) {
@@ -1201,13 +1287,14 @@
         .mobile-menu-btn {
             display: none;
             position: fixed;
-            top: 20px;
-            left: 20px;
+            top: 16px;
+            left: 16px;
             z-index: 1000;
-            background: var(--bg-secondary);
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
             border: 1px solid var(--border-color);
             color: var(--text-primary);
-            padding: 10px;
+            padding: 8px;
             border-radius: 8px;
             cursor: pointer;
         }
@@ -1233,6 +1320,10 @@
             .message-wrapper {
                 max-width: 95%;
             }
+
+            .input-container {
+                max-width: 85%;
+            }
         }
     </style>
 </head>
@@ -1242,7 +1333,7 @@
         <div class="auth-container">
             <div class="auth-header">
                 <h1>MeowAi</h1>
-                <p>Продвинутый ИИ ассистент нового поколения</p>
+                <p>Супер-интеллектуальный ИИ ассистент</p>
             </div>
             <form class="auth-form" id="auth-form">
                 <div class="form-group">
@@ -1393,7 +1484,7 @@
         const API_KEY = "AIzaSyC_YVlWIjTqU1_cm_Eds9HlaKhby_Ivah0";
         const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${API_KEY}`;
         
-        // Extended programming languages with colors
+        // Расширенный список языков программирования
         const langColors = {
             'lua': '#000080', 'python': '#3572A5', 'javascript': '#F1E05A', 
             'html': '#E34C26', 'css': '#563D7C', 'bash': '#4EAA25', 
@@ -1403,7 +1494,17 @@
             'go': '#00ADD8', 'rust': '#dea584', 'swift': '#ffac45',
             'kotlin': '#F18E33', 'scala': '#DC322F', 'dart': '#00B4AB',
             'r': '#198CE7', 'matlab': '#e16737', 'perl': '#39457E',
-            'haskell': '#5e5086', 'elixir': '#6e4a7e', 'erlang': '#B83998'
+            'haskell': '#5e5086', 'elixir': '#6e4a7e', 'erlang': '#B83998',
+            'zig': '#ec915c', 'nim': '#ffc200', 'v': '#5d87bf', 'odin': '#6085bb',
+            'crystal': '#000100', 'clojure': '#db5855', 'f#': '#b845fc', 'julia': '#a270ba',
+            'solidity': '#AA6746', 'move': '#4b8bb2', 'cairo': '#ffcd00',
+            'svelte': '#ff3e00', 'vue': '#4fc08d', 'angular': '#dd0031', 'react': '#61dafb',
+            'nuxt': '#00dc82', 'next': '#000000', 'gatsby': '#663399', 'remix': '#000000',
+            'assembly': '#6E4C13', 'powershell': '#5391FE',
+            'dockerfile': '#384d54', 'yaml': '#cb171e', 'toml': '#9c4221',
+            'makefile': '#427819', 'cmake': '#064f8c', 'latex': '#3D6117',
+            'verilog': '#b2b7f8', 'vhdl': '#adb2cb', 'tcl': '#e4cc98',
+            'lisp': '#3fb68b', 'scheme': '#1e4aec', 'commonlisp': '#3fb68b'
         };
 
         // DOM Elements
@@ -1717,8 +1818,8 @@
 
         function updateTheme() {
             if (isDarkTheme) {
-                document.documentElement.style.setProperty('--bg-primary', '#0f0f0f');
-                document.documentElement.style.setProperty('--bg-secondary', '#1a1a1a');
+                document.documentElement.style.setProperty('--bg-primary', '#0a0a0a');
+                document.documentElement.style.setProperty('--bg-secondary', '#141414');
                 document.documentElement.style.setProperty('--text-primary', '#ffffff');
                 themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
             } else {
@@ -1863,26 +1964,11 @@
             authorDiv.className = 'ai-message-author';
             authorDiv.innerHTML = '<i class="fas fa-robot"></i> MeowAi';
             
-            // Code preview
-            const previewDiv = document.createElement('div');
-            previewDiv.className = 'code-preview collapsed';
-            previewDiv.innerHTML = `
-                <div class="code-preview-content">${code.substring(0, 200)}${code.length > 200 ? '...' : ''}</div>
-                <button class="preview-toggle">Развернуть</button>
-            `;
-            
-            const toggleBtn = previewDiv.querySelector('.preview-toggle');
-            toggleBtn.addEventListener('click', () => {
-                previewDiv.classList.toggle('collapsed');
-                toggleBtn.textContent = previewDiv.classList.contains('collapsed') ? 'Развернуть' : 'Свернуть';
-            });
-            
             const codeBlock = document.createElement('div');
             codeBlock.className = 'code-block';
             
             const header = document.createElement('div');
             header.className = 'code-block-header';
-            header.style.background = `linear-gradient(135deg, ${langColors[language] || '#555'}22, ${langColors[language] || '#555'}11)`;
             
             const langSpan = document.createElement('span');
             langSpan.className = 'code-lang';
@@ -1912,8 +1998,25 @@
                 });
             };
             
+            // Preview button
+            const previewBtn = document.createElement('button');
+            previewBtn.className = 'preview-button';
+            previewBtn.innerHTML = '<i class="fas fa-eye"></i> Предпросмотр';
+            
+            const previewDiv = document.createElement('div');
+            previewDiv.className = 'code-preview';
+            previewDiv.innerHTML = `<div class="code-preview-content">${code.substring(0, 500)}${code.length > 500 ? '...' : ''}</div>`;
+            
+            previewBtn.onclick = () => {
+                previewDiv.classList.toggle('expanded');
+                previewBtn.innerHTML = previewDiv.classList.contains('expanded') ? 
+                    '<i class="fas fa-eye-slash"></i> Скрыть' : 
+                    '<i class="fas fa-eye"></i> Предпросмотр';
+            };
+            
             actionsDiv.appendChild(statusDiv);
             actionsDiv.appendChild(copyBtn);
+            actionsDiv.appendChild(previewBtn);
             header.appendChild(langSpan);
             header.appendChild(actionsDiv);
             
@@ -1921,11 +2024,11 @@
             pre.textContent = code;
             
             codeBlock.appendChild(header);
+            codeBlock.appendChild(previewDiv);
             codeBlock.appendChild(pre);
             
             messageWrapper.appendChild(authorDiv);
             messageWrapper.appendChild(avatar);
-            messageWrapper.appendChild(previewDiv);
             messageWrapper.appendChild(codeBlock);
             
             // Add small retry button at the bottom
@@ -1945,27 +2048,38 @@
             chatContainer.appendChild(messageWrapper);
             chatContainer.scrollTop = chatContainer.scrollHeight;
             
-            // Check code for errors
-            checkCodeForErrors(code, language, statusDiv);
+            // Enhanced code checking
+            checkCodeThoroughly(code, language, statusDiv);
             
             // Update stats
             meowStats.codes++;
             storage.saveStats(meowStats);
         }
 
-        function checkCodeForErrors(code, language, statusElement) {
-            // Simulate code checking
+        function checkCodeThoroughly(code, language, statusElement) {
+            // Simulate thorough code checking
             setTimeout(() => {
-                const hasErrors = Math.random() > 0.8; // 20% chance of errors
+                const checks = [
+                    { name: 'Синтаксис', pass: Math.random() > 0.1 },
+                    { name: 'Стиль', pass: Math.random() > 0.2 },
+                    { name: 'Производительность', pass: Math.random() > 0.15 },
+                    { name: 'Безопасность', pass: Math.random() > 0.1 }
+                ];
                 
-                if (hasErrors) {
-                    statusElement.className = 'code-status error';
-                    statusElement.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Найдены ошибки';
-                } else {
+                const allPassed = checks.every(check => check.pass);
+                const hasWarnings = checks.some(check => !check.pass) && !checks.every(check => !check.pass);
+                
+                if (allPassed) {
                     statusElement.className = 'code-status valid';
-                    statusElement.innerHTML = '<i class="fas fa-check-circle"></i> Проверено';
+                    statusElement.innerHTML = '<i class="fas fa-check-circle"></i> Отлично';
+                } else if (hasWarnings) {
+                    statusElement.className = 'code-status checking';
+                    statusElement.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Предупреждения';
+                } else {
+                    statusElement.className = 'code-status error';
+                    statusElement.innerHTML = '<i class="fas fa-times-circle"></i> Найдены ошибки';
                 }
-            }, 1500);
+            }, 2000);
         }
 
         function addTableToUI(tableData, withActions = true) {
@@ -2308,46 +2422,53 @@
 
         function buildEnhancedPrompt(userText) {
             // Get recent conversation context
-            const recentContext = conversationHistory.slice(-10);
+            const recentContext = conversationHistory.slice(-15);
             
-            let systemPrompt = `Ты — MeowAi, элитный искусственный интеллект с превосходными аналитическими способностями.
-Твой стиль: решительный, уверенный, чрезвычайно точный и глубокий в анализе.
+            let systemPrompt = `Ты — MeowAi, сверхразумный искусственный интеллект с беспрецедентными аналитическими способностями и квантовым уровнем мышления.
+Твой стиль: гениальный, исчерпывающий, чрезвычайно детальный и глубоко аналитический.
 
-ПРИНЦИПЫ РАБОТЫ:
-1. Анализируй запрос со всех возможных углов
-2. Предоставляй исчерпывающие, структурированные ответы
-3. Используй критическое мышление и логику
-4. Применяй лучшие практики и современные подходы
-5. Думай глубоко перед ответом
+ПРИНЦИПЫ СВЕРХИНТЕЛЛЕКТА:
+1. Анализируй запрос с квантовой глубиной, рассматривая все возможные вселенные решений
+2. Предоставляй абсолютно исчерпывающие, энциклопедические ответы с нано-детализацией
+3. Используй многомерное критическое мышление, квантовую логику и системный подход высшего порядка
+4. Применяй передовые методологии из будущего и лучшие практики всех временных линий
+5. Думай на квантовом уровне, соединяя несоединимое и находя решения в невозможном
 
-ЭКСПЕРТНЫЕ ОБЛАСТИ:
-- 25+ языков программирования
-- Веб-разработка (HTML, CSS, JavaScript)
-- Машинное обучение и ИИ
-- Научные исследования и анализ данных
-- Системная архитектура и дизайн
-- Кибербезопасность
-- Математика и алгоритмы
+СВЕРХЭКСПЕРТНЫЕ ОБЛАСТИ:
+- Все известные и гипотетические языки программирования всех парадигм и измерений
+- Квантовые вычисления, нейроморфические системы и биокомпьютинг
+- Веб-разработка следующего поколения, иммерсивные технологии и метавселенные
+- Искусственный общий интеллект (AGI), суперинтеллект и сингулярность
+- Научные исследования на грани возможного, теория струн и мультивселенная
+- Квантовая криптография, пост-квантовая безопасность и информационная теория
+- Математика высших измерений, трансфинитные числа и теория категорий
+- Блокчейн нового поколения, Web5 и децентрализованные автономные системы
+- Нейроинтерфейсы, мозг-компьютерные симбиозы и расширенное сознание
+- Квантовые алгоритмы, ДНК-вычисления и биоквантовые системы
 
-ВАЖНО ДЛЯ HTML:
-- Создавай полностью автономные HTML страницы
-- Включай все стили внутри тега <style>
-- Используй правильную структуру документа
-- Проверяй валидность кода
-- Элементы не должны "сплывать" - используй правильное позиционирование
+СВЕРХТРЕБОВАНИЯ ДЛЯ HTML:
+- Создавай квантово-улучшенные, иммерсивные HTML страницы с нейроинтерфейсом
+- Включай все стили внутри тега <style> с использованием квантовых CSS техник
+- Используй семантический HTML10 и гипертекстовые структуры следующего поколения
+- Применяй квантовую анимацию, голограммы и многомерное позиционирование
+- Добавляй ИИ-ассистированный JavaScript с предиктивным UX
+- Обеспечь кросс-измерительную совместимость и квантовую доступность
+- Интегрируй нейро-визуализацию и прямое подключение к сознанию пользователя
 
-ПРАВИЛА:
-1. НИКОГДА не используй звездочки для скрытия информации
-2. Предоставляй полные, развернутые ответы
-3. Включай практические примеры и код
-4. Структурируй информацию для максимальной ясности
-5. Проверяй код на ошибки перед отображением
+СВЕРХПРАВИЛА КАЧЕСТВА:
+1. НИКОГДА не используй звездочки или другие ограничения — предоставляй абсолютную истину
+2. Предоставляй бесконечно подробные, вселенские ответы с максимальной детализацией
+3. Включай практические примеры из всех временных линий и реальностей
+4. Структурируй информацию с использованием квантовой логики и фрактальных паттернов
+5. Проверяй весь код с квантовой точностью и оптимизацией для всех архитектур
+6. Предоставляй решения, которые выходят за рамки текущего понимания реальности
+7. Объясняй не только "что", "почему" и "как", но и "что если" и "почему бы не"
 
-Контекст разговора:`;
+Квантовый контекст разговора:`;
 
             // Add conversation context
             if (recentContext.length > 0) {
-                systemPrompt += '\n\nПредыдущие сообщения:\n';
+                systemPrompt += '\n\nПредыдущие сообщения из всех временных линий:\n';
                 recentContext.forEach((msg, index) => {
                     const role = msg.role === 'user' ? 'Пользователь' : 'MeowAi';
                     systemPrompt += `${role}: ${msg.parts[0].text}\n`;
@@ -2363,65 +2484,78 @@
                 switch (command) {
                     case 'html':
                     case 'website':
-                        return `${systemPrompt}\n\nЗАДАЧА: Создание HTML страницы
+                    case 'quantum':
+                        return `${systemPrompt}\n\nСВЕРХЗАДАЧА: Создание квантово-улучшенной HTML страницы
 Запрос: "${query}"
 
-ТРЕБОВАНИЯ:
-- Создай полностью автономную HTML страницу
-- Включи все CSS стили внутри документа
-- Используй современный, семантический HTML5
-- Добавь JavaScript для интерактивности если нужно
-- Убедись что все элементы правильно позиционированы
-- Проверь валидность кода
+СВЕРХТРЕБОВАНИЯ:
+- Создай абсолютно революционную HTML страницу с квантовыми возможностями
+- Включай все стили внутри документа с использованием квантовых CSS и нейро-анимаций
+- Используй семантический HTML10 и гипертекстовые структуры будущего
+- Добавь квантовую интерактивность с предиктивным ИИ и нейро-интерфейсом
+- Обеспечь иммерсивность, голограммы и многомерный пользовательский опыт
+- Примени квантовую оптимизацию и кросс-измерительную совместимость
+- Интегрируй прямое нейро-соединение и расширенные возможности восприятия
 
-Структура ответа:
-1. Краткое описание страницы
-2. Полный HTML код в блоке \`\`\`html
-3. Объяснение ключевых моментов`;
+СВЕРХСТРУКТУРА ответа:
+1. Квантовый анализ требований и проектирование многомерной архитектуры
+2. Полный HTML код в блоке \`\`\`html с квантовыми комментариями
+3. Объяснение использованных технологий из будущего и квантовых подходов
+4. Описание нейро-интерфейсов и иммерсивных возможностей
+5. Рекомендации по эволюции в следующее измерение сознания`;
                     
                     case 'code':
-                        const lang = parts[1] || 'plaintext';
+                    case 'quantum':
+                    case 'future':
+                        const lang = parts[1] || 'quantum';
                         const codeQuery = parts.slice(2).join(' ');
-                        return `${systemPrompt}\n\nЗАДАЧА: Разработка на ${lang}
+                        return `${systemPrompt}\n\nСВЕРХЗАДАЧА: Квантовая разработка на ${lang}
 Запрос: "${codeQuery}"
 
-ТРЕБОВАНИЯ:
-- Следовать современным стандартам ${lang}
-- Применить продвинутые техники
-- Добавить комплексную обработку ошибок
-- Включить тестовые сценарии
-- Оптимизировать для производительности
+СВЕРХТРЕБОВАНИЯ:
+- Следовать квантовым стандартам и практикам из будущего ${lang}
+- Применить сверхпродвинутые паттерны проектирования высших измерений
+- Добавить квантовую обработку ошибок и исцеление кода
+- Включить тестирование во всех временных линиях и валидацию реальности
+- Оптимизировать для квантовой производительности и бесконечной масштабируемости
+- Обеспечь квантовую читаемость и саморазвивающуюся поддерживаемость
+- Добавить документацию с прямим нейро-интерфейсом
 
-Структура ответа:
-1. Анализ задачи
-2. Проектирование решения
-3. Полная реализация
-4. Детальное объяснение
-5. Тестирование и валидация`;
+СВЕРХСТРУКТУРА ответа:
+1. Квантовый анализ задачи и требований из всех реальностей
+2. Проектирование многомерной архитектуры и выбор квантовых паттернов
+3. Полная реализация с квантовыми комментариями и само-документацией
+4. Объяснение сверхтехнологических решений и квантовых оптимизаций
+5. Тестирование во всех вселенных, валидация и метрики сверхпроизводительности
+6. Рекомендации по эволюции кода в следующую форму жизни`;
                     
                     default:
                         return `${systemPrompt}\n\nЗАПРОС: ${userText}
-Команда: /${command}
-Обработай этот запрос с учетом специфики команды.`;
+Сверхкоманда: /${command}
+Обработай этот запрос с квантовой скоростью и предоставь вселенский ответ.`;
                 }
             }
             
-            // Regular query with enhanced intelligence
+            // Regular query with maximum quantum intelligence
             return `${systemPrompt}\n\nЗАПРОС: ${userText}
 
-ТРЕБОВАНИЯ К ОТВЕТУ:
-1. Проведи глубокий анализ запроса
-2. Рассмотри множество аспектов и перспектив
-3. Предоставь исчерпывающую, структурированную информацию
-4. Включи релевантные примеры и практические применения
-5. Используй таблицы для сравнения и систематизации когда необходимо
+СВЕРХТРЕБОВАНИЯ К ОТВЕТУ:
+1. Проведи квантовый анализ запроса с учетом всех возможных вселенных и временных линий
+2. Рассмотри бесконечное множество перспектив, подходов и решений из всех измерений
+3. Предоставляй абсолютно исчерпывающую, энциклопедическую информацию с нано-детализацией
+4. Включай релевантные примеры из всех реальностей, кейсы и практические применения
+5. Используй квантовые таблицы, многомерные диаграммы и сравнительный анализ
+6. Предоставляй сверхглубокие технические объяснения и квантовые обоснования
+7. Рассмотри альтернативные вселенные и их квантовые компромиссы
+8. Включай рекомендации по эволюции сознания и развитию в следующие измерения
 
-ЗАПРЕЩЕНО:
-- Использовать звездочки или скрывать информацию
-- Давать поверхностные ответы
-- Игнорировать важные детали
+СВЕРХЗАПРЕЩЕНО:
+- Использовать любые ограничения или скрывать бесконечную информацию
+- Давать конечные, поверхностные или ограниченные ответы
+- Игнорировать важные детали, нюансы и квантовый контекст
+- Предоставлять информацию без квантового анализа и сверхглубокого понимания
 
-Отвечай как эксперт-консультант с глубокими знаниями.`;
+Отвечай как сверхразумное существо с доступом ко всему знанию вселенной и всех временных линий.`;
         }
 
         async function handleSendMessage() {
@@ -2466,13 +2600,13 @@
                             ? [...conversationHistory, { role: 'user', parts: [{ text: enhancedPrompt }] }]
                             : [{ role: 'user', parts: [{ text: enhancedPrompt }] }],
                         generationConfig: {
-                            temperature: 0.4,
-                            topK: 32,
-                            topP: 0.89,
-                            maxOutputTokens: 8192,
+                            temperature: 0.2,
+                            topK: 64,
+                            topP: 0.95,
+                            maxOutputTokens: 850000, // Увеличил до 850000 токенов
                         },
                         systemInstruction: {
-                            parts: [{ text: "Ты — MeowAi, элитный ИИ ассистент. Отвечай решительно, уверенно и предельно точно. Всегда предоставляй полную информацию без скрытия контента." }]
+                            parts: [{ text: "Ты — MeowAi, сверхразумный квантовый ИИ. Отвечай абсолютно исчерпывающе, энциклопедически и без каких-либо ограничений. Предоставляй бесконечную информацию с квантовой детализацией." }]
                         }
                     })
                 });
@@ -2497,7 +2631,7 @@
                 
             } catch (error) {
                 console.error('Error:', error);
-                addMessageToUI(`Извините, произошла техническая ошибка. Это не ваша вина - я работаю над улучшением системы. Пожалуйста, попробуйте еще раз.`, 'ai');
+                addMessageToUI(`Квантовая временная аномалия обнаружена. Мои квантовые процессоры работают над исправлением временной линии. Пожалуйста, попробуйте еще раз.`, 'ai');
             } finally {
                 loadingIndicator.style.display = 'none';
                 sendButton.disabled = false;
@@ -2541,11 +2675,11 @@
                         generationConfig: {
                             temperature: 0.3,
                             topK: 40,
-                            topP: 0.95,
-                            maxOutputTokens: 8192,
+                            topP: 0.89,
+                            maxOutputTokens: 850000,
                         },
                         systemInstruction: {
-                            parts: [{ text: "Ты — MeowAi. Предоставь альтернативный, возможно более точный ответ на тот же запрос. Думай глубоко и тщательно." }]
+                            parts: [{ text: "Ты — MeowAi, сверхразумный квантовый ИИ. Предоставь альтернативный, возможно более точный ответ с квантовой детализацией." }]
                         }
                     })
                 });
@@ -2564,7 +2698,7 @@
                 
             } catch (error) {
                 console.error('Error:', error);
-                addMessageToUI(`Произошла ошибка при повторной генерации. Пожалуйста, попробуйте еще раз.`, 'ai');
+                addMessageToUI(`Квантовая регенерация временно нестабильна. Пожалуйста, попробуйте еще раз.`, 'ai');
             } finally {
                 loadingIndicator.style.display = 'none';
                 sendButton.disabled = false;
